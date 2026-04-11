@@ -5,301 +5,823 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Eshaan Hussain — Performance Marketer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #F2F6FF;
-    --white: #FFFFFF;
-    --navy: #0A1628;
-    --blue: #1B6CF2;
-    --blue-light: #3D8BFF;
-    --black: #111111;
-    --gray: #6B7A99;
-    --dot-color: rgba(27,108,242,0.18);
-  }
+:root {
+  --bg: #F8FAFC;
+  --white: #FFFFFF;
+  --navy: #0A1628;
+  --blue: #3B8BFF;
+  --blue-dark: #1B5FCC;
+  --cyan: #06B6D4;
+  --black: #0D0D0D;
+  --gray: #6B7280;
+  --gray-light: #E5E9F0;
+}
 
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
-  body {
-    background: var(--bg);
-    color: var(--black);
-    font-family: 'DM Sans', sans-serif;
-    overflow-x: hidden;
-  }
+body {
+  background: var(--bg);
+  color: var(--black);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
 
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
-    background-size: 22px 22px;
-    pointer-events: none;
-    z-index: 0;
-  }
+/* CUSTOM CURSOR */
+.cursor {
+  width: 10px; height: 10px;
+  background: var(--blue);
+  border-radius: 50%;
+  position: fixed; pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s;
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1.5px solid var(--blue);
+  border-radius: 50%;
+  position: fixed; pointer-events: none; z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: all 0.15s ease;
+  opacity: 0.5;
+}
 
-  .blob { position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; }
-  .blob-tl { top: -80px; left: -80px; width: 240px; height: 240px; background: var(--blue); opacity: 0.12; }
-  .blob-tr { top: -50px; right: -50px; width: 180px; height: 180px; background: var(--blue); opacity: 0.2; }
+/* DOT TEXTURE */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: radial-gradient(rgba(59,139,255,0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none; z-index: 0;
+}
 
-  /* NAV */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 18px 60px;
-    background: rgba(242,246,255,0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(27,108,242,0.12);
-  }
-  .logo { font-weight: 700; font-size: 22px; color: var(--black); text-decoration: none; }
-  .logo span { color: var(--blue); }
-  nav ul { list-style: none; display: flex; gap: 32px; }
-  nav ul a { color: var(--gray); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
-  nav ul a:hover { color: var(--black); }
-  .nav-cta { background: var(--blue); color: var(--white) !important; padding: 10px 22px; border-radius: 6px; font-weight: 600 !important; }
-  .nav-cta:hover { background: var(--blue-light) !important; }
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 64px;
+  background: rgba(248,250,252,0.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(59,139,255,0.1);
+}
+.logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 20px;
+  color: var(--black); text-decoration: none;
+  letter-spacing: -0.5px;
+}
+.logo span { color: var(--blue); }
+nav ul { list-style: none; display: flex; gap: 36px; align-items: center; }
+nav ul a {
+  color: var(--gray); text-decoration: none;
+  font-size: 13px; font-weight: 500;
+  letter-spacing: 0.3px;
+  transition: color 0.2s;
+}
+nav ul a:hover { color: var(--black); }
+.nav-cta {
+  background: var(--black) !important;
+  color: var(--white) !important;
+  padding: 10px 24px; border-radius: 100px;
+  font-size: 13px !important;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: var(--blue) !important; color: var(--white) !important; }
 
-  /* CARD */
-  .card {
-    background: var(--white);
-    border-radius: 14px;
-    box-shadow: 0 8px 40px rgba(27,108,242,0.10), 0 2px 8px rgba(0,0,0,0.05);
-    position: relative;
-    z-index: 1;
-    overflow: hidden;
-  }
-  .card-accent::before {
-    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
-    width: 5px; background: var(--navy);
-  }
+/* HERO */
+.hero {
+  position: relative; z-index: 1;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 120px 64px 80px;
+  gap: 60px;
+}
 
-  /* HERO */
-  .hero {
-    position: relative; z-index: 1;
-    min-height: 100vh; display: flex;
-    align-items: center; justify-content: center;
-    padding: 140px 60px 80px;
-  }
-  .hero-card { max-width: 760px; width: 100%; padding: 60px 64px 60px 72px; }
+.hero-left { display: flex; flex-direction: column; }
 
-  .hero-badge {
-    display: inline-block;
-    background: rgba(27,108,242,0.1); border: 1px solid rgba(27,108,242,0.3);
-    color: var(--blue); font-size: 11px; font-weight: 700;
-    letter-spacing: 2.5px; text-transform: uppercase;
-    padding: 7px 16px; border-radius: 4px; margin-bottom: 28px;
-    animation: fadeUp 0.5s ease both;
-  }
-  .hero h1 {
-    font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
-    font-size: clamp(52px, 7vw, 88px); line-height: 0.93;
-    text-transform: uppercase; color: var(--black); letter-spacing: -1px;
-    animation: fadeUp 0.6s ease 0.08s both;
-  }
-  .hero h1 .blue { color: var(--blue); }
-  .hero-tagline {
-    font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
-    font-size: 16px; color: var(--gray); letter-spacing: 3px;
-    text-transform: uppercase; margin: 22px 0 28px;
-    animation: fadeUp 0.6s ease 0.16s both;
-  }
-  .hero-desc {
-    font-size: 17px; line-height: 1.75; color: #444;
-    max-width: 500px; animation: fadeUp 0.6s ease 0.22s both;
-  }
-  .hero-btns {
-    display: flex; gap: 14px; margin-top: 36px;
-    animation: fadeUp 0.6s ease 0.28s both;
-  }
-  .btn { padding: 13px 30px; border-radius: 7px; font-size: 15px; font-weight: 600; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; display: inline-block; }
-  .btn-blue { background: var(--blue); color: var(--white); box-shadow: 0 4px 16px rgba(27,108,242,0.3); }
-  .btn-blue:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(27,108,242,0.4); }
-  .btn-outline { border: 1.5px solid rgba(27,108,242,0.25); color: var(--navy); }
-  .btn-outline:hover { border-color: var(--blue); transform: translateY(-2px); }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(59,139,255,0.08);
+  border: 1px solid rgba(59,139,255,0.2);
+  color: var(--blue); font-size: 11px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 8px 16px; border-radius: 100px;
+  width: fit-content; margin-bottom: 32px;
+  animation: fadeUp 0.5s ease both;
+}
+.badge-dot {
+  width: 6px; height: 6px;
+  background: var(--cyan); border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
 
-  /* NAVY BAR */
-  .navy-bar {
-    background: var(--navy); color: var(--white);
-    padding: 18px 60px; display: flex;
-    align-items: center; justify-content: space-between;
-    position: relative; z-index: 1;
-  }
-  .bar-logo { font-weight: 700; font-size: 18px; }
-  .bar-logo span { color: var(--blue-light); }
-  .bar-tagline { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); font-weight: 500; }
-  .bar-link { font-size: 13px; color: rgba(255,255,255,0.5); }
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(52px, 5.5vw, 80px);
+  line-height: 1.0;
+  color: var(--black);
+  letter-spacing: -2px;
+  animation: fadeUp 0.6s ease 0.08s both;
+}
+.hero h1 .blue { color: var(--blue); }
+.hero h1 .outline {
+  -webkit-text-stroke: 2px var(--black);
+  color: transparent;
+}
 
-  /* SECTIONS */
-  section { position: relative; z-index: 1; padding: 90px 60px; }
-  .section-label { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
-  .section-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: clamp(36px, 4.5vw, 58px); text-transform: uppercase; color: var(--black); line-height: 1; margin-bottom: 50px; }
+.hero-sub {
+  font-size: 17px; line-height: 1.75;
+  color: var(--gray); max-width: 460px;
+  margin: 28px 0 40px;
+  font-weight: 300;
+  animation: fadeUp 0.6s ease 0.18s both;
+}
 
-  /* SERVICES */
-  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-  .service-card { padding: 36px 32px 36px 40px; transition: transform 0.2s, box-shadow 0.2s; }
-  .service-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(27,108,242,0.14); }
-  .service-icon { font-size: 28px; margin-bottom: 18px; display: block; }
-  .service-card h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px; text-transform: uppercase; color: var(--black); margin-bottom: 10px; }
-  .service-card p { font-size: 14px; color: var(--gray); line-height: 1.65; }
+.hero-btns {
+  display: flex; gap: 12px;
+  animation: fadeUp 0.6s ease 0.26s both;
+}
+.btn {
+  padding: 14px 32px; border-radius: 100px;
+  font-size: 14px; font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s;
+  display: inline-block;
+  letter-spacing: 0.2px;
+}
+.btn-primary {
+  background: var(--black); color: var(--white);
+}
+.btn-primary:hover { background: var(--blue); transform: translateY(-2px); }
+.btn-ghost {
+  border: 1.5px solid var(--gray-light);
+  color: var(--black);
+}
+.btn-ghost:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
 
-  /* WORK */
-  .work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
-  .work-card { transition: transform 0.2s, box-shadow 0.2s; }
-  .work-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(27,108,242,0.14); }
-  .work-top { background: var(--navy); padding: 28px 32px; display: flex; justify-content: space-between; align-items: center; }
-  .work-top .tag { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.9); padding: 5px 12px; border-radius: 3px; font-weight: 600; }
-  .work-top .wicon { font-size: 32px; }
-  .work-body { padding: 28px 32px; }
-  .work-body h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px; text-transform: uppercase; color: var(--black); margin-bottom: 10px; }
-  .work-body p { font-size: 14px; color: var(--gray); line-height: 1.65; }
-  .result-pill { display: inline-block; background: rgba(27,108,242,0.1); border: 1px solid rgba(27,108,242,0.2); color: var(--blue); font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 20px; margin-top: 14px; }
+/* HERO RIGHT — STAT CARD */
+.hero-right {
+  display: flex; flex-direction: column; gap: 16px;
+  animation: fadeUp 0.7s ease 0.3s both;
+}
 
-  /* SKILLS */
-  .skills-wrap { background: rgba(255,255,255,0.65); border-radius: 14px; padding: 48px; box-shadow: 0 4px 24px rgba(27,108,242,0.06); }
-  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
-  .skill-pill { background: var(--white); border: 1px solid rgba(27,108,242,0.15); border-radius: 8px; padding: 18px 20px; display: flex; align-items: center; gap: 12px; transition: border-color 0.2s, box-shadow 0.2s; }
-  .skill-pill:hover { border-color: var(--blue); box-shadow: 0 4px 16px rgba(27,108,242,0.12); }
-  .skill-pill .sk-icon { font-size: 20px; }
-  .skill-pill span { font-size: 14px; font-weight: 500; color: var(--black); }
+.stat-card {
+  background: var(--white);
+  border-radius: 18px;
+  border: 1px solid var(--gray-light);
+  padding: 28px 32px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.stat-card:hover { transform: translateY(-4px); border-color: rgba(59,139,255,0.3); }
 
-  /* CONTACT */
-  .contact-card { max-width: 640px; margin: 0 auto; text-align: center; padding: 60px 52px 60px 60px; }
-  .contact-card .section-title { margin-bottom: 14px; }
-  .contact-card p { color: var(--gray); font-size: 16px; line-height: 1.7; margin-bottom: 36px; }
-  .contact-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
-  .c-link { display: flex; align-items: center; gap: 8px; border: 1.5px solid rgba(27,108,242,0.2); color: var(--black); padding: 13px 26px; border-radius: 7px; text-decoration: none; font-size: 14px; font-weight: 600; transition: border-color 0.2s, background 0.2s, transform 0.15s; }
-  .c-link:hover { border-color: var(--blue); background: rgba(27,108,242,0.05); transform: translateY(-2px); }
-  .c-link.primary { background: var(--blue); color: var(--white); border-color: var(--blue); box-shadow: 0 4px 16px rgba(27,108,242,0.3); }
-  .c-link.primary:hover { background: var(--blue-light); border-color: var(--blue-light); }
+.stat-card.featured {
+  background: var(--black);
+  border-color: var(--black);
+}
 
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.55s ease, transform 0.55s ease; }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 48px; font-weight: 800;
+  color: var(--blue); line-height: 1;
+  letter-spacing: -2px;
+}
+.stat-label {
+  font-size: 13px; color: var(--gray);
+  margin-top: 6px; font-weight: 400;
+}
+.stat-card.featured .stat-num { color: var(--white); }
+.stat-card.featured .stat-label { color: rgba(255,255,255,0.5); }
 
-  @media (max-width: 768px) {
-    nav { padding: 16px 20px; }
-    nav ul { display: none; }
-    .hero, section { padding: 100px 20px 60px; }
-    .hero { padding-top: 110px; }
-    .hero-card, .contact-card { padding: 40px 24px 40px 34px; }
-    .navy-bar { padding: 16px 20px; flex-direction: column; gap: 8px; text-align: center; }
-    .skills-wrap { padding: 28px 20px; }
-  }
+.tagline-card {
+  background: var(--blue);
+  border-radius: 18px;
+  padding: 28px 32px;
+  border: none;
+}
+.tagline-card p {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px; font-weight: 700;
+  color: var(--white); line-height: 1.3;
+  font-style: italic;
+}
+.tagline-card span {
+  display: block; margin-top: 12px;
+  font-size: 12px; color: rgba(255,255,255,0.6);
+  letter-spacing: 2px; text-transform: uppercase;
+  font-family: 'DM Sans', sans-serif;
+  font-style: normal;
+}
+
+.stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* MARQUEE BAR */
+.marquee-bar {
+  background: var(--black);
+  padding: 16px 0; overflow: hidden;
+  position: relative; z-index: 1;
+}
+.marquee-track {
+  display: flex; gap: 48px;
+  animation: marquee 20s linear infinite;
+  width: max-content;
+}
+.marquee-item {
+  font-size: 12px; letter-spacing: 3px;
+  text-transform: uppercase; color: rgba(255,255,255,0.4);
+  font-weight: 500; white-space: nowrap;
+  display: flex; align-items: center; gap: 48px;
+}
+.marquee-item::after {
+  content: '·'; color: var(--blue); font-size: 18px;
+}
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* SECTIONS */
+section { position: relative; z-index: 1; padding: 100px 64px; }
+.section-eyebrow {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--blue); margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(36px, 4vw, 54px);
+  color: var(--black); line-height: 1.05;
+  letter-spacing: -1.5px;
+  margin-bottom: 56px;
+}
+
+/* SERVICES */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--gray-light);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.service-card {
+  background: var(--white);
+  padding: 40px 36px;
+  transition: background 0.3s;
+}
+.service-card:hover { background: var(--black); }
+.service-card:hover .s-title,
+.service-card:hover .s-desc { color: var(--white); }
+.service-card:hover .s-num { color: rgba(255,255,255,0.15); }
+.service-card:hover .s-icon-wrap { background: var(--blue); }
+
+.s-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px; color: var(--gray-light);
+  font-weight: 800; letter-spacing: 1px;
+  margin-bottom: 20px;
+  transition: color 0.3s;
+}
+.s-icon-wrap {
+  width: 44px; height: 44px;
+  background: rgba(59,139,255,0.1);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; margin-bottom: 20px;
+  transition: background 0.3s;
+}
+.s-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px; font-weight: 700;
+  color: var(--black); margin-bottom: 10px;
+  transition: color 0.3s;
+}
+.s-desc {
+  font-size: 13px; line-height: 1.7;
+  color: var(--gray); transition: color 0.3s;
+}
+
+/* SKILLS */
+.skills-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.skills-left h2 { margin-bottom: 16px; }
+.skills-left p {
+  font-size: 16px; line-height: 1.75;
+  color: var(--gray); font-weight: 300;
+  max-width: 380px;
+}
+.skills-grid {
+  display: flex; flex-wrap: wrap; gap: 10px;
+}
+.skill-tag {
+  background: var(--white);
+  border: 1px solid var(--gray-light);
+  border-radius: 100px;
+  padding: 10px 20px;
+  font-size: 13px; font-weight: 500;
+  color: var(--black);
+  display: flex; align-items: center; gap: 8px;
+  transition: all 0.2s;
+}
+.skill-tag:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  transform: translateY(-2px);
+}
+.skill-tag.featured {
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+}
+.skill-tag.featured:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--white);
+}
+.sk-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+
+/* WORK */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.work-card {
+  background: var(--white);
+  border-radius: 20px;
+  border: 1px solid var(--gray-light);
+  overflow: hidden;
+  transition: transform 0.25s, border-color 0.25s;
+}
+.work-card:hover { transform: translateY(-6px); border-color: rgba(59,139,255,0.3); }
+.work-card.dark { background: var(--black); border-color: var(--black); }
+
+.work-header {
+  padding: 32px 32px 24px;
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+.work-tag {
+  font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
+  font-weight: 700; color: var(--blue);
+  background: rgba(59,139,255,0.1);
+  padding: 6px 14px; border-radius: 100px;
+}
+.work-card.dark .work-tag {
+  background: rgba(59,139,255,0.2);
+}
+.work-icon { font-size: 28px; }
+.work-body { padding: 0 32px 32px; }
+.work-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px; font-weight: 700;
+  color: var(--black); margin-bottom: 10px;
+  line-height: 1.2;
+}
+.work-card.dark .work-title { color: var(--white); }
+.work-desc {
+  font-size: 13px; line-height: 1.7;
+  color: var(--gray);
+}
+.work-card.dark .work-desc { color: rgba(255,255,255,0.45); }
+.work-pill {
+  display: inline-block;
+  margin-top: 18px;
+  font-size: 11px; font-weight: 600;
+  color: var(--blue); letter-spacing: 1px;
+}
+
+/* CONTACT */
+.contact-wrap {
+  background: var(--black);
+  border-radius: 28px;
+  padding: 80px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.contact-left .section-eyebrow { color: var(--cyan); }
+.contact-left .section-title { color: var(--white); margin-bottom: 16px; }
+.contact-left p {
+  font-size: 16px; line-height: 1.75;
+  color: rgba(255,255,255,0.45);
+  font-weight: 300;
+}
+.contact-right { display: flex; flex-direction: column; gap: 12px; }
+.c-link {
+  display: flex; align-items: center; gap: 14px;
+  padding: 18px 24px; border-radius: 14px;
+  text-decoration: none;
+  transition: all 0.2s;
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--white);
+}
+.c-link:hover { background: rgba(255,255,255,0.06); transform: translateX(4px); }
+.c-link.primary {
+  background: var(--blue); border-color: var(--blue);
+}
+.c-link.primary:hover { background: #2a7aee; }
+.c-icon {
+  width: 38px; height: 38px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.c-link.primary .c-icon { background: rgba(255,255,255,0.2); }
+.c-text { display: flex; flex-direction: column; }
+.c-label {
+  font-size: 11px; letter-spacing: 1.5px;
+  text-transform: uppercase; color: rgba(255,255,255,0.4);
+  margin-bottom: 2px;
+}
+.c-link.primary .c-label { color: rgba(255,255,255,0.7); }
+.c-val { font-size: 14px; font-weight: 500; }
+
+/* FOOTER */
+footer {
+  background: var(--black);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 28px 64px;
+  display: flex; justify-content: space-between; align-items: center;
+  position: relative; z-index: 1;
+}
+.footer-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 18px;
+  color: var(--white); text-decoration: none;
+}
+.footer-logo span { color: var(--blue); }
+footer p { font-size: 12px; color: rgba(255,255,255,0.25); }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  nav ul { display: none; }
+  .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 40px; }
+  .hero-right { display: none; }
+  section { padding: 70px 24px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .skills-container { grid-template-columns: 1fr; gap: 32px; }
+  .work-grid { grid-template-columns: 1fr; }
+  .contact-wrap { grid-template-columns: 1fr; padding: 48px 32px; gap: 40px; }
+  footer { padding: 24px; flex-direction: column; gap: 12px; text-align: center; }
+}
+/* Limit paragraph width globally */
+p {
+  max-width: 600px;
+}
+
+/* Keep hero text clean (already good, but reinforce) */
+.hero-sub {
+  max-width: 460px;
+}
+
+/* Fix wide text in sections */
+.s-desc,
+.work-desc,
+.contact-left p,
+.skills-left p {
+  max-width: 520px;
+}
+
+/* Center text where needed */
+.contact-left p {
+  margin-right: auto;
+}
+/* Limit ALL main sections */
+.container,
+.hero,
+.services,
+.work,
+.contact,
+.skills {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* Limit text width inside */
+p,
+.s-desc,
+.work-desc,
+.contact-left p,
+.skills-left p {
+  max-width: 600px;
+}
+
+/* Keep text from going edge-to-edge */
+body {
+  overflow-x: hidden;
+}
 </style>
 </head>
 <body>
 
-<div class="blob blob-tl"></div>
-<div class="blob blob-tr"></div>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
 
 <nav>
   <a href="#" class="logo">EH<span>Digital</span></a>
   <ul>
     <li><a href="#services">Services</a></li>
-    <li><a href="#work">Work</a></li>
     <li><a href="#skills">Skills</a></li>
+    <li><a href="#work">Work</a></li>
     <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
   </ul>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="card card-accent hero-card">
-    <div class="hero-badge">Performance Marketer · Karachi, Pakistan</div>
-    <h1>Eshaan<br><span class="blue">Hussain</span></h1>
-    <p class="hero-tagline">While others run ads, I run businesses.</p>
-    <p class="hero-desc">I help e-commerce brands and local businesses generate real leads and revenue through strategic Meta Ads, Shopify setups, and conversion-focused marketing — not just boosted posts.</p>
+  <div class="hero-left">
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      Available for new clients · Karachi, Pakistan
+    </div>
+    <h1>
+      Eshaan<br>
+      <span class="blue">Hussain</span>
+    </h1>
+    <p class="hero-sub">I build paid advertising systems on Meta & Google that are engineered around one outcome — profitable, scalable growth.</p>
     <div class="hero-btns">
-      <a href="#work" class="btn btn-blue">See My Work</a>
-      <a href="#contact" class="btn btn-outline">Work With Me</a>
+      <a href="#work" class="btn btn-primary">See My Work</a>
+      <a href="#contact" class="btn btn-ghost">Work With Me</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="tagline-card">
+      <p>"While Others Run Ads, I Run Businesses."</p>
+      <span>EH Digital · Performance Marketing</span>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card featured">
+        <div class="stat-num">8+</div>
+        <div class="stat-label">Skills in my stack</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Core services offered</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="font-size:28px; letter-spacing:-1px; color: var(--black);">Meta · Google · Shopify · Lead Gen</div>
+      <div class="stat-label" style="margin-top:10px;">Full performance marketing stack</div>
     </div>
   </div>
 </section>
 
-<div class="navy-bar">
-  <div class="bar-logo">EH<span>Digital</span></div>
-  <div class="bar-tagline">While Others Run Ads, I Run Businesses.</div>
-  <div class="bar-link">linkedin.com/in/eshaan-hussain07</div>
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <div class="marquee-item">Meta Ads</div>
+    <div class="marquee-item">Google Ads</div>
+    <div class="marquee-item">Lead Generation</div>
+    <div class="marquee-item">Shopify</div>
+    <div class="marquee-item">Facebook Analytics</div>
+    <div class="marquee-item">Conversion Optimization</div>
+    <div class="marquee-item">WhatsApp Funnels</div>
+    <div class="marquee-item">Meta Pixel</div>
+    <div class="marquee-item">Social Media</div>
+    <div class="marquee-item">Performance Marketing</div>
+    <div class="marquee-item">Meta Ads</div>
+    <div class="marquee-item">Google Ads</div>
+    <div class="marquee-item">Lead Generation</div>
+    <div class="marquee-item">Shopify</div>
+    <div class="marquee-item">Facebook Analytics</div>
+    <div class="marquee-item">Conversion Optimization</div>
+    <div class="marquee-item">WhatsApp Funnels</div>
+    <div class="marquee-item">Meta Pixel</div>
+    <div class="marquee-item">Social Media</div>
+    <div class="marquee-item">Performance Marketing</div>
+  </div>
 </div>
 
 <!-- SERVICES -->
 <section id="services">
-  <div class="section-label">What I Do</div>
+  <div class="section-eyebrow reveal">What I Do</div>
   <div class="section-title reveal">Services</div>
-  <div class="services-grid">
-    <div class="card card-accent service-card reveal"><span class="service-icon">🎯</span><h3>Meta Ads</h3><p>Full-funnel Facebook & Instagram campaigns — campaign structure, creative strategy, audience targeting, and scaling. Not boosting. Actual advertising.</p></div>
-    <div class="card card-accent service-card reveal"><span class="service-icon">📲</span><h3>Lead Generation</h3><p>WhatsApp-based and form-based lead funnels for real estate, service businesses, and local brands. Qualified leads, not just clicks.</p></div>
-    <div class="card card-accent service-card reveal"><span class="service-icon">🛒</span><h3>Shopify Setup</h3><p>Complete store setup, theme customization, and full Meta Pixel integration — so your ad spend actually tracks and converts.</p></div>
-    <div class="card card-accent service-card reveal"><span class="service-icon">📱</span><h3>Social Media Management</h3><p>Content strategy, caption writing, and page management across Facebook and Instagram. Consistent presence that drives action.</p></div>
-    <div class="card card-accent service-card reveal"><span class="service-icon">📈</span><h3>Conversion Optimization</h3><p>Auditing ad accounts, landing pages, and funnels to find where money is being lost — and fixing it with data-backed decisions.</p></div>
-    <div class="card card-accent service-card reveal"><span class="service-icon">🔌</span><h3>Pixel & Tracking Setup</h3><p>Meta Pixel installation, event tracking, and Conversions API setup. You can't optimize what you're not measuring.</p></div>
-  </div>
-</section>
-
-<div class="navy-bar" style="padding:14px 60px;"><div class="bar-tagline" style="margin:0 auto;">Boosting Posts Is Not Running Ads.</div></div>
-
-<!-- WORK -->
-<section id="work">
-  <div class="section-label">Experience & Projects</div>
-  <div class="section-title reveal">Work I've Done</div>
-  <div class="work-grid">
-    <div class="card work-card reveal"><div class="work-top"><span class="tag">Lead Gen</span><span class="wicon">🏢</span></div><div class="work-body"><h3>Real Estate Lead Generation</h3><p>Designed and ran Meta Ads lead gen campaigns for property builders using WhatsApp as the conversion point — no pixel required. Targeted buyers with precise interest and behavioral segmentation.</p><span class="result-pill">WhatsApp Lead Funnel</span></div></div>
-    <div class="card work-card reveal"><div class="work-top"><span class="tag">E-Commerce</span><span class="wicon">🛍️</span></div><div class="work-body"><h3>Shopify Store Build + Pixel</h3><p>Built complete Shopify stores including theme setup, product pages, and full Meta Pixel integration to enable accurate ad tracking and retargeting campaigns.</p><span class="result-pill">Full Pixel Integration</span></div></div>
-    <div class="card work-card reveal"><div class="work-top"><span class="tag">Social Media</span><span class="wicon">📣</span></div><div class="work-body"><h3>Social Media Strategy & Management</h3><p>Developed content calendars, caption frameworks, and posting strategies for brands across Facebook and Instagram — building community while supporting paid ad efforts.</p><span class="result-pill">Content + Paid Synergy</span></div></div>
-    <div class="card work-card reveal"><div class="work-top"><span class="tag">Personal Brand</span><span class="wicon">🚀</span></div><div class="work-body"><h3>EH Digital — Personal Brand</h3><p>Built my own brand from the ground up: positioning, content strategy, carousel designs, and LinkedIn presence showcasing performance marketing expertise to attract freelance clients.</p><span class="result-pill">linkedin.com/in/eshaan-hussain07</span></div></div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="s-num">01</div>
+      <div class="s-icon-wrap">🎯</div>
+      <div class="s-title">Meta Ads</div>
+      <div class="s-desc">Full-funnel Facebook & Instagram campaigns. Campaign structure, creative testing, audience targeting, and scaling — not just boosting.</div>
+    </div>
+    <div class="service-card">
+      <div class="s-num">02</div>
+      <div class="s-icon-wrap">🔍</div>
+      <div class="s-title">Google Ads</div>
+      <div class="s-desc">Search campaigns, keyword strategy, and conversion tracking. Capturing high-intent buyers at the moment they're ready to purchase.</div>
+    </div>
+    <div class="service-card">
+      <div class="s-num">03</div>
+      <div class="s-icon-wrap">📲</div>
+      <div class="s-title">Lead Generation</div>
+      <div class="s-desc">WhatsApp-based and form-based funnels for local businesses. Qualified leads with real purchase intent — not just clicks.</div>
+    </div>
+    <div class="service-card">
+      <div class="s-num">04</div>
+      <div class="s-icon-wrap">🛒</div>
+      <div class="s-title">Shopify Setup</div>
+      <div class="s-desc">Complete store setup, theme customization, and full Meta Pixel integration so your ad spend tracks, retargets, and converts.</div>
+    </div>
+    <div class="service-card">
+      <div class="s-num">05</div>
+      <div class="s-icon-wrap">📊</div>
+      <div class="s-title">Facebook Analytics</div>
+      <div class="s-desc">Reading and interpreting CPL, ROAS, CAC, CTR — turning Facebook metrics into clear decisions that cut waste and scale winners.</div>
+    </div>
+    <div class="service-card">
+      <div class="s-num">06</div>
+      <div class="s-icon-wrap">📱</div>
+      <div class="s-title">Social Media Management</div>
+      <div class="s-desc">Content strategy, caption writing, and page management across Facebook and Instagram. Consistent presence that supports paid efforts.</div>
+    </div>
   </div>
 </section>
 
 <!-- SKILLS -->
-<section id="skills">
-  <div class="section-label">Toolkit</div>
-  <div class="section-title reveal">Skills & Tools</div>
-  <div class="skills-wrap reveal">
-    <div class="skills-grid">
-      <div class="skill-pill"><span class="sk-icon">📘</span><span>Meta Business Suite</span></div>
-      <div class="skill-pill"><span class="sk-icon">⚙️</span><span>Meta Ads Manager</span></div>
-      <div class="skill-pill"><span class="sk-icon">🔌</span><span>Meta Pixel & CAPI</span></div>
-      <div class="skill-pill"><span class="sk-icon">🛒</span><span>Shopify</span></div>
-      <div class="skill-pill"><span class="sk-icon">📊</span><span>Campaign Structuring</span></div>
-      <div class="skill-pill"><span class="sk-icon">🎯</span><span>Audience Research</span></div>
-      <div class="skill-pill"><span class="sk-icon">💬</span><span>WhatsApp Lead Funnels</span></div>
-      <div class="skill-pill"><span class="sk-icon">📱</span><span>Social Media Strategy</span></div>
-      <div class="skill-pill"><span class="sk-icon">✍️</span><span>Ad Copywriting</span></div>
-      <div class="skill-pill"><span class="sk-icon">📈</span><span>Conversion Optimization</span></div>
-      <div class="skill-pill"><span class="sk-icon">🎨</span><span>Canva (Creative)</span></div>
-      <div class="skill-pill"><span class="sk-icon">📋</span><span>Performance Reporting</span></div>
+<section id="skills" style="background: var(--white); border-radius: 0;">
+  <div class="skills-container">
+    <div class="skills-left">
+      <div class="section-eyebrow reveal">Toolkit</div>
+      <div class="section-title reveal">Skills &<br>Tools</div>
+      <p class="reveal">A full-stack performance marketing toolkit — from building the ad to reading the data and optimizing until it actually makes money.</p>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-tag featured"><div class="sk-dot"></div>Meta Ads Manager</div>
+      <div class="skill-tag featured"><div class="sk-dot"></div>Google Ads</div>
+      <div class="skill-tag featured"><div class="sk-dot"></div>Facebook Analytics</div>
+      <div class="skill-tag"><div class="sk-dot"></div>Meta Pixel & CAPI</div>
+      <div class="skill-tag"><div class="sk-dot"></div>Lead Generation</div>
+      <div class="skill-tag"><div class="sk-dot"></div>Shopify</div>
+      <div class="skill-tag"><div class="sk-dot"></div>Audience Targeting</div>
+      <div class="skill-tag"><div class="sk-dot"></div>WhatsApp Funnels</div>
+      <div class="skill-tag"><div class="sk-dot"></div>Conversion Optimization</div>
+      <div class="skill-tag"><div class="sk-dot"></div>Campaign Structuring</div>
+      <div class="skill-tag"><div class="sk-dot"></div>Social Media Strategy</div>
+      <div class="skill-tag"><div class="sk-dot"></div>Ad Copywriting</div>
+      <div class="skill-tag"><div class="sk-dot"></div>ROAS Optimization</div>
+      <div class="skill-tag"><div class="sk-dot"></div>Canva (Creative)</div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="section-eyebrow reveal">Experience & Projects</div>
+  <div class="section-title reveal">Work I've Done</div>
+  <div class="work-grid">
+    <div class="work-card dark reveal">
+      <div class="work-header">
+        <span class="work-tag">Lead Gen</span>
+        <span class="work-icon">🏢</span>
+      </div>
+      <div class="work-body">
+        <div class="work-title">Real Estate Lead Generation</div>
+        <div class="work-desc">Designed and ran Meta Ads lead gen campaigns for property builders using WhatsApp as the conversion point. Targeted buyers with precise interest and behavioral segmentation.</div>
+        <div class="work-pill">→ WhatsApp Lead Funnel</div>
+      </div>
+    </div>
+    <div class="work-card reveal">
+      <div class="work-header">
+        <span class="work-tag">E-Commerce</span>
+        <span class="work-icon">🛍️</span>
+      </div>
+      <div class="work-body">
+        <div class="work-title">Shopify Store Build + Pixel Setup</div>
+        <div class="work-desc">Built complete Shopify stores including theme setup, product pages, and full Meta Pixel integration to enable accurate ad tracking and retargeting campaigns.</div>
+        <div class="work-pill">→ Full Pixel Integration</div>
+      </div>
+    </div>
+    <div class="work-card reveal">
+      <div class="work-header">
+        <span class="work-tag">Analytics</span>
+        <span class="work-icon">📈</span>
+      </div>
+      <div class="work-body">
+        <div class="work-title">Ad Account Audits & Analytics</div>
+        <div class="work-desc">Reading Facebook Metrics, identifying budget leaks, and restructuring campaigns based on CPL, ROAS, CTR, and CAC data — turning messy ad accounts into clean, profitable systems.</div>
+        <div class="work-pill">→ Data-Driven Optimization</div>
+      </div>
+    </div>
+    <div class="work-card dark reveal">
+      <div class="work-header">
+        <span class="work-tag">Personal Brand</span>
+        <span class="work-icon">🚀</span>
+      </div>
+      <div class="work-body">
+        <div class="work-title">EH Digital — Built From Zero</div>
+        <div class="work-desc">Built my own brand from the ground up: positioning, content strategy, carousel designs, website, and LinkedIn presence — showcasing performance marketing expertise to attract clients.</div>
+        <div class="work-pill">→ linkedin.com/in/eshaan-hussain07</div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- CONTACT -->
 <section id="contact">
-  <div class="card card-accent contact-card reveal">
-    <div class="section-label">Get In Touch</div>
-    <div class="section-title">Let's Work Together</div>
-    <p>I'm open to freelance projects, long-term clients, and collaborations. If you want ads that actually convert — not just get clicks — let's talk.</p>
-    <div class="contact-links">
-      <a href="https://linkedin.com/in/eshaan-hussain07" target="_blank" class="c-link primary">💼 LinkedIn</a>
-      <a href="https://wa.me/923326662904" target="_blank" class="c-link">📲 WhatsApp</a>
-      <a href="mailto:eshaanmarketingwala07@gmail.com" class="c-link">✉️ Email Me</a>
+  <div class="contact-wrap reveal">
+    <div class="contact-left">
+      <div class="section-eyebrow">Get In Touch</div>
+      <div class="section-title">Let's Build Something.</div>
+      <p>I'm open to freelance projects, long-term clients, and collaborations. If you want ads that actually convert — not just get clicks — let's talk.</p>
+    </div>
+    <div class="contact-right">
+      <a href="https://linkedin.com/in/eshaan-hussain07" target="_blank" class="c-link primary">
+        <div class="c-icon">💼</div>
+        <div class="c-text">
+          <div class="c-label">LinkedIn</div>
+          <div class="c-val">linkedin.com/in/eshaan-hussain07</div>
+        </div>
+      </a>
+      <a href="https://wa.me/923326662904" target="_blank" class="c-link">
+        <div class="c-icon">📲</div>
+        <div class="c-text">
+          <div class="c-label">WhatsApp</div>
+          <div class="c-val">+92 332 666 2904</div>
+        </div>
+      </a>
+      <a href="mailto:eshaanmarketingwala07@gmail.com" class="c-link">
+        <div class="c-icon">✉️</div>
+        <div class="c-text">
+          <div class="c-label">Email</div>
+          <div class="c-val">eshaanmarketingwala07@gmail.com</div>
+        </div>
+      </a>
+      <a href="https://instagram.com/eshaanhussain.eh" target="_blank" class="c-link">
+        <div class="c-icon">📸</div>
+        <div class="c-text">
+          <div class="c-label">Instagram</div>
+          <div class="c-val">@eshaanhussain.eh</div>
+        </div>
+      </a>
     </div>
   </div>
 </section>
 
-<div class="navy-bar">
-  <div class="bar-logo">EH<span>Digital</span></div>
-  <div style="font-size:13px;color:rgba(255,255,255,0.4);">© 2026 Eshaan Hussain. All rights reserved.</div>
-  <div class="bar-tagline">Performance Marketer · Karachi</div>
-</div>
+<footer>
+  <a href="#" class="footer-logo">EH<span>Digital</span></a>
+  <p>© 2026 Eshaan Hussain. All rights reserved.</p>
+  <p style="font-size:11px; color:rgba(255,255,255,0.2); letter-spacing:2px; text-transform:uppercase;">Performance Marketer · Karachi</p>
+</footer>
 
 <script>
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) setTimeout(() => entry.target.classList.add('visible'), i * 70);
-    });
-  }, { threshold: 0.08 });
-  reveals.forEach(el => observer.observe(el));
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+  }, 80);
+});
+document.querySelectorAll('a, button').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    ring.style.transform = 'translate(-50%, -50%) scale(1.6)';
+    ring.style.opacity = '0.8';
+  });
+  el.addEventListener('mouseleave', () => {
+    ring.style.transform = 'translate(-50%, -50%) scale(1)';
+    ring.style.opacity = '0.5';
+  });
+});
+
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
 </script>
 </body>
 </html>
